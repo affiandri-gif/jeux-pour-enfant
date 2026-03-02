@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu des animaux</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>JOUONS À RECONNAÎTRE LES ANIMAUX</h1>
+
+<div class="container">
+
+<button id="chien" class="btn">🐶
+<h2>Le chien</h2>
+</button>
+
+<button id="chat" class="btn">🐱
+<h2>Le chat</h2>
+</button>
+
+<button id="lion" class="btn">🦁
+<h2>Le lion</h2>
+</button>
+
+<button id="tigre" class="btn">🐯
+<h2>Le tigre</h2>
+</button>
+
+<button id="elephant" class="btn">🐘
+<h2>L'éléphant</h2>
+</button>
+
+<button id="oiseau" class="btn">🐦
+<h2>L'oiseau</h2>
+</button>
+
+<button id="singe" class="btn">🐵
+<h2>Le singe</h2>
+</button>
+
+<button id="souris" class="btn">🐭
+<h2>La souris</h2>
+</button>
+
+</div>
+
+<h2 id="score">Score : 0</h2>
+<h2 id="message"></h2>
+
+<script>
+
+// Liste des animaux
+const animals = [
+"chien",
+"chat",
+"lion",
+"tigre",
+"elephant",
+"oiseau",
+"singe",
+"souris"
+];
+
+let animalCourant = "";
+let score = 0;
+
+// Fonction voix
+function parler(texte){
+const voix = new SpeechSynthesisUtterance(texte);
+voix.lang = "fr-FR";
+speechSynthesis.speak(voix);
+}
+
+//  Mélange des boutons
+function melangerAnimaux(){
+
+const container = document.querySelector(".container");
+const boutons = Array.from(container.children);
+
+for (let i = boutons.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[boutons[i], boutons[j]] = [boutons[j], boutons[i]];
+}
+boutons.forEach(bouton => container.appendChild(bouton));
+}
+//  Nouveau tour
+function nouveauTour(){
+const index = Math.floor(Math.random()*animals.length);
+animalCourant = animals[index];
+let article = "le ";
+if(animalCourant === "elephant" || animalCourant === "oiseau"){
+article = "l'";
+}
+if(animalCourant === "souris"){
+article = "la ";
+}
+const phrase = "Trouve " + article + animalCourant;
+document.getElementById("message").textContent = phrase;
+parler(phrase);
+}
+//  Gestion des clics
+document.querySelectorAll(".btn").forEach(btn => {
+btn.addEventListener("click", function(){
+const choix = this.id;
+if(choix === animalCourant){
+score++;
+document.getElementById("score").textContent = "Score : " + score;
+document.getElementById("message").textContent = "Bravo 🎉";
+parler("Bravo");
+melangerAnimaux();
+setTimeout(nouveauTour,2000);
+}else{
+document.getElementById("message").textContent = "Essaie encore";
+parler("Essaie encore");
+melangerAnimaux();
+}
+});
+});
+// Démarrage
+window.onload = () => {
+parler("jouons à reconnaître les animaux");
+melangerAnimaux();
+setTimeout(nouveauTour,2000);
+};
+</script>
+</body>
+</html>
